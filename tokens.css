@@ -8,9 +8,9 @@
   --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
   --container: 1200px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --color-paper: oklch(98.5% 0.003 250); --color-paper-2: oklch(95.5% 0.005 250); --color-paper-3: oklch(92% 0.007 250);
-  --color-ink: oklch(23% 0.014 255); --color-ink-2: oklch(36% 0.014 255); --color-muted: oklch(50% 0.014 255);
-  --color-rule: oklch(87% 0.008 250);
+  --color-paper: oklch(96% 0.014 85); --color-paper-2: oklch(93% 0.018 85); --color-paper-3: oklch(89.5% 0.02 85);
+  --color-ink: oklch(23% 0.014 255); --color-ink-2: oklch(36% 0.014 255); --color-muted: oklch(48% 0.014 75);
+  --color-rule: oklch(84% 0.02 85);
   --color-accent: oklch(42% 0.1 255); --color-accent-ink: oklch(98.5% 0.003 250); --color-focus: oklch(42% 0.18 255);
   --font-display: "Archivo", system-ui, sans-serif; --font-body: "Archivo", system-ui, sans-serif; --font-outlier: var(--font-body);
   --radius-card: 0px; --radius-input: 2px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
