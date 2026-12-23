@@ -1,12 +1,9 @@
 // Monta a mensagem de orçamento com as peças marcadas no catálogo.
 (() => {
   const form = document.getElementById('form-pedido');
-  const saida = document.getElementById('mensagem');
+  const resumo = document.getElementById('resumo');
   const aviso = document.getElementById('aviso');
-  const barra = document.getElementById('barra');
-  const barraTexto = document.getElementById('barra-texto');
   const avisoPadrao = aviso.textContent;
-  let pedidoVisivel = false;
 
   const marcadas = () => [...form.elements].filter((el) => el.name === 'peca' && el.checked);
   const valor = (nome) => (form.elements[nome].value || '').trim();
@@ -21,13 +18,7 @@
     if (porServico.size) linhas.push('');
     for (const [servico, pecas] of porServico) linhas.push(`${servico}: ${pecas.join(', ')}`);
 
-    const extras = [
-      ['Material', valor('material')],
-      ['Quantidade', valor('quantidade')],
-      ['Tenho', valor('base')],
-      ['Detalhes', valor('detalhes')],
-    ].filter(([, v]) => v);
-    if (extras.length) linhas.push('', ...extras.map(([k, v]) => `${k}: ${v}`));
+    if (valor('detalhes')) linhas.push('', valor('detalhes'));
 
     const quem = [valor('nome'), valor('cidade')].filter(Boolean).join(', ');
     if (quem) linhas.push('', quem);
@@ -40,10 +31,8 @@
   }
 
   function atualizar() {
-    saida.textContent = montar();
-    const n = marcadas().length;
-    barraTexto.textContent = n === 1 ? '1 item no pedido' : `${n} itens no pedido`;
-    barra.hidden = n === 0 || pedidoVisivel;
+    const itens = marcadas().map((el) => el.value);
+    resumo.textContent = itens.length ? itens.join(', ') : 'Nenhum serviço marcado.';
   }
 
   // Precisa de ao menos um item marcado ou de uma descrição.
@@ -51,15 +40,13 @@
     const ok = marcadas().length > 0 || valor('detalhes') !== '';
     form.elements.detalhes.setAttribute('aria-invalid', String(!ok));
     if (!ok) {
-      avisar('O pedido está vazio. Marque um item no catálogo ou descreva a peça em “Medidas, uso e prazo”.', true);
+      avisar('O pedido está vazio. Marque um serviço ou descreva a peça.', true);
       form.elements.detalhes.focus();
     }
     return ok;
   }
 
-  // Os itens do catálogo ficam fora do <form> na página, por isso o evento é ouvido no documento.
-  document.addEventListener('input', (e) => {
-    if (e.target.form !== form) return;
+  form.addEventListener('input', () => {
     form.elements.detalhes.removeAttribute('aria-invalid');
     avisar(avisoPadrao);
     atualizar();
@@ -82,11 +69,9 @@
       await navigator.clipboard.writeText(montar());
       avisar('Mensagem copiada.');
     } catch {
-      getSelection().selectAllChildren(saida);
-      avisar('O navegador não deixou copiar. O texto está selecionado: copie por aí.', true);
+      avisar('O navegador não deixou copiar. Tente de novo ou use o WhatsApp.', true);
     }
   });
 
-  new IntersectionObserver(([e]) => { pedidoVisivel = e.isIntersecting; atualizar(); }).observe(document.getElementById('pedido'));
   atualizar();
 })();

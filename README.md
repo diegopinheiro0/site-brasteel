@@ -11,4 +11,4 @@ Página única em HTML, CSS e JavaScript, sem etapa de build. Abra `index.html` 
 
 ## Mudar o catálogo
 
-Cada item é uma linha `<li>` em `index.html`. O `value` é o nome que vai na mensagem e `data-servico` é o serviço em que ele aparece.
+Cada item é uma linha `<label class="item">` em `index.html`. O `value` é o nome que vai na mensagem e `data-servico` é o serviço em que ele aparece.

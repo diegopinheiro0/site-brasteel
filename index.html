@@ -4,135 +4,88 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brasteel: usinagem, tornearia, solda e caldeiraria pesada</title>
-<meta name="description" content="Escolha as peças no catálogo da Brasteel e mande o pedido de orçamento de usinagem, tornearia, solda ou caldeiraria pesada pelo WhatsApp.">
+<meta name="description" content="Peça à Brasteel, pelo WhatsApp, um orçamento de usinagem, tornearia, solda ou caldeiraria pesada.">
 <!-- RASCUNHO: remova a linha abaixo quando os dados da empresa estiverem confirmados. -->
 <meta name="robots" content="noindex">
-<link rel="preload" href="fonts/khand-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topo"><div class="container">
   <a class="marca" href="#inicio" aria-label="Brasteel, início">Brasteel</a>
-  <a class="topo__link" href="#pedido">Orçamento pelo WhatsApp</a>
+  <a class="topo__link" href="#servicos">Serviços</a>
 </div></header>
 
 <main>
-  <section class="abertura" id="inicio">
-    <h1 class="faixas">
-      <a class="faixa faixa--1" href="#usinagem"><span class="container">Usinagem</span></a>
-      <a class="faixa faixa--2" href="#tornearia"><span class="container">Tornearia</span></a>
-      <a class="faixa faixa--3" href="#solda"><span class="container">Solda</span></a>
-      <a class="faixa faixa--4" href="#caldeiraria"><span class="container">Caldeiraria pesada</span></a>
-    </h1>
-    <div class="container abertura__pe">
-      <p class="lead">Marque as peças no catálogo e o orçamento se escreve sozinho.</p>
-      <a class="btn" href="#usinagem">Escolher as peças</a>
-    </div>
-  </section>
+  <section class="abertura" id="inicio"><div class="container">
+    <h1>Usinagem, tornearia, solda e caldeiraria pesada.</h1>
+    <p class="lead">Da peça de reposição à obra em chapa grossa.</p>
+    <a class="btn" href="#servicos">Pedir orçamento</a>
+  </div></section>
 
-  <section class="servico" id="usinagem" aria-labelledby="t-usinagem">
-    <div class="container">
+  <!-- WHATSAPP: ponha o número em data-whatsapp, só dígitos, com 55 e DDD. Formato: 55DDNNNNNNNNN -->
+  <form id="form-pedido" data-whatsapp="" novalidate>
+    <section class="servicos" id="servicos" aria-labelledby="t-servicos"><div class="container">
+      <h2 id="t-servicos">Marque o que você precisa</h2>
+      <div class="lista">
+        <fieldset class="servico"><legend>Usinagem</legend>
+          <div class="itens">
+            <label class="item"><input type="checkbox" name="peca" value="Furação e rosca" data-servico="Usinagem">Furação e rosca</label>
+            <label class="item"><input type="checkbox" name="peca" value="Fresagem" data-servico="Usinagem">Fresagem</label>
+            <label class="item"><input type="checkbox" name="peca" value="Rasgo de chaveta" data-servico="Usinagem">Rasgo de chaveta</label>
+            <label class="item"><input type="checkbox" name="peca" value="Peça sob desenho" data-servico="Usinagem">Peça sob desenho</label>
+          </div></fieldset>
+        <fieldset class="servico"><legend>Tornearia</legend>
+          <div class="itens">
+            <label class="item"><input type="checkbox" name="peca" value="Eixos" data-servico="Tornearia">Eixos</label>
+            <label class="item"><input type="checkbox" name="peca" value="Buchas" data-servico="Tornearia">Buchas</label>
+            <label class="item"><input type="checkbox" name="peca" value="Pinos" data-servico="Tornearia">Pinos</label>
+            <label class="item"><input type="checkbox" name="peca" value="Flanges" data-servico="Tornearia">Flanges</label>
+          </div></fieldset>
+        <fieldset class="servico"><legend>Solda</legend>
+          <div class="itens">
+            <label class="item"><input type="checkbox" name="peca" value="Recuperação de eixo gasto" data-servico="Solda">Recuperação de eixo gasto</label>
+            <label class="item"><input type="checkbox" name="peca" value="Trinca e quebra" data-servico="Solda">Trinca e quebra</label>
+            <label class="item"><input type="checkbox" name="peca" value="Conjunto soldado" data-servico="Solda">Conjunto soldado</label>
+          </div></fieldset>
+        <fieldset class="servico"><legend>Caldeiraria pesada</legend>
+          <div class="itens">
+            <label class="item"><input type="checkbox" name="peca" value="Comportas e grades" data-servico="Caldeiraria pesada">Comportas e grades</label>
+            <label class="item"><input type="checkbox" name="peca" value="Condutos" data-servico="Caldeiraria pesada">Condutos</label>
+            <label class="item"><input type="checkbox" name="peca" value="Fornos e moinhos" data-servico="Caldeiraria pesada">Fornos e moinhos</label>
+            <label class="item"><input type="checkbox" name="peca" value="Bases de máquina" data-servico="Caldeiraria pesada">Bases de máquina</label>
+            <label class="item"><input type="checkbox" name="peca" value="Montagem" data-servico="Caldeiraria pesada">Montagem</label>
+            <label class="item"><input type="checkbox" name="peca" value="Obra sob projeto" data-servico="Caldeiraria pesada">Obra sob projeto</label>
+          </div></fieldset>
+      </div>
+    </div></section>
+
+    <section class="pedido" id="pedido" aria-labelledby="t-pedido"><div class="container">
       <div>
-        <h2 id="t-usinagem">Usinagem de furo, rasgo e face</h2>
-        <p class="lead">Uma peça para repor ou um lote para montar. Marque o que você precisa.</p>
+        <h2 id="t-pedido">Mande o pedido</h2>
+        <p class="resumo" id="resumo" aria-live="polite">Nenhum serviço marcado.</p>
       </div>
-      <ul class="pecas">
-        <li><label class="peca"><input type="checkbox" name="peca" form="form-pedido" value="Furação e rosca" data-servico="Usinagem"><span><b>Furação e rosca</b><small>Furos passantes, cegos e roscados.</small></span></label></li>
-        <li><label class="peca"><input type="checkbox" name="peca" form="form-pedido" value="Fresagem" data-servico="Usinagem"><span><b>Fresagem</b><small>Faces planas, canais e rebaixos.</small></span></label></li>
-        <li><label class="peca"><input type="checkbox" name="peca" form="form-pedido" value="Rasgo de chaveta" data-servico="Usinagem"><span><b>Rasgo de chaveta</b><small>Em eixos, polias e engrenagens.</small></span></label></li>
-        <li><label class="peca"><input type="checkbox" name="peca" form="form-pedido" value="Peça usinada sob desenho" data-servico="Usinagem"><span><b>Peça usinada sob desenho</b><small>Você manda as cotas e o material.</small></span></label></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="servico" id="tornearia" aria-labelledby="t-tornearia">
-    <div class="container">
-      <div class="cabeca">
-        <h2 id="t-tornearia">Tornearia para tudo que gira</h2>
-        <p class="lead">Não tem desenho? A peça velha serve de amostra.</p>
+      <div class="campos">
+        <div class="campo campo--todo"><label for="detalhes">Medidas, material e quantidade</label>
+          <textarea id="detalhes" name="detalhes" rows="4"></textarea></div>
+        <div class="campo"><label for="nome">Seu nome</label>
+          <input id="nome" name="nome" type="text" autocomplete="name"></div>
+        <div class="campo"><label for="cidade">Cidade</label>
+          <input id="cidade" name="cidade" type="text" autocomplete="address-level2"></div>
+        <div class="acoes campo--todo">
+          <button class="btn" type="submit">Abrir no WhatsApp</button>
+          <button class="copiar" type="button" id="copiar">Copiar mensagem</button>
+        </div>
+        <p class="aviso campo--todo" id="aviso" role="status">Desenho ou foto você anexa na própria conversa.</p>
       </div>
-      <ul class="pecas">
-        <li><label class="peca"><input type="checkbox" name="peca" form="form-pedido" value="Eixos" data-servico="Tornearia"><span><b>Eixos</b><small>Lisos ou escalonados.</small></span></label></li>
-        <li><label class="peca"><input type="checkbox" name="peca" form="form-pedido" value="Buchas" data-servico="Tornearia"><span><b>Buchas</b><small>Para alojamento novo ou gasto.</small></span></label></li>
-        <li><label class="peca"><input type="checkbox" name="peca" form="form-pedido" value="Pinos" data-servico="Tornearia"><span><b>Pinos</b><small>Com cabeça, furo ou rosca.</small></span></label></li>
-        <li><label class="peca"><input type="checkbox" name="peca" form="form-pedido" value="Flanges" data-servico="Tornearia"><span><b>Flanges</b><small>Faceados e furados.</small></span></label></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="servico" id="solda" aria-labelledby="t-solda">
-    <div class="container">
-      <h2 id="t-solda">Solda para a peça que quebrou</h2>
-      <ul class="pecas">
-        <li><label class="peca"><input type="checkbox" name="peca" form="form-pedido" value="Eixo gasto" data-servico="Solda"><span><b>Eixo gasto</b><small>Enchimento com solda e volta ao torno.</small></span></label></li>
-        <li><label class="peca"><input type="checkbox" name="peca" form="form-pedido" value="Trinca e quebra" data-servico="Solda"><span><b>Trinca e quebra</b><small>Preparo, solda e acabamento da peça.</small></span></label></li>
-        <li><label class="peca"><input type="checkbox" name="peca" form="form-pedido" value="Conjunto soldado" data-servico="Solda"><span><b>Conjunto soldado</b><small>Suportes, bases e chassis montados.</small></span></label></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="servico" id="caldeiraria" aria-labelledby="t-caldeiraria">
-    <div class="container">
-      <h2 id="t-caldeiraria">Caldeiraria pesada, da chapa à obra</h2>
-      <p class="lead">Aqui o orçamento começa pelo projeto. Marque o tipo de obra e conte onde ela vai trabalhar.</p>
-      <ul class="pecas">
-        <li><label class="peca"><input type="checkbox" name="peca" form="form-pedido" value="Comportas e grades" data-servico="Caldeiraria pesada"><span><b>Comportas e grades</b><small>Para canais, represas e hidrelétricas.</small></span></label></li>
-        <li><label class="peca"><input type="checkbox" name="peca" form="form-pedido" value="Condutos" data-servico="Caldeiraria pesada"><span><b>Condutos</b><small>Chapa calandrada e soldada.</small></span></label></li>
-        <li><label class="peca"><input type="checkbox" name="peca" form="form-pedido" value="Fornos e moinhos" data-servico="Caldeiraria pesada"><span><b>Fornos e moinhos</b><small>Carcaças e partes em chapa.</small></span></label></li>
-        <li><label class="peca"><input type="checkbox" name="peca" form="form-pedido" value="Bases de máquina" data-servico="Caldeiraria pesada"><span><b>Bases de máquina</b><small>Chapa e perfil, soldados e usinados.</small></span></label></li>
-        <li><label class="peca"><input type="checkbox" name="peca" form="form-pedido" value="Montagem" data-servico="Caldeiraria pesada"><span><b>Montagem</b><small>Da obra que sai da nossa oficina.</small></span></label></li>
-        <li><label class="peca"><input type="checkbox" name="peca" form="form-pedido" value="Obra sob projeto" data-servico="Caldeiraria pesada"><span><b>Obra sob projeto</b><small>Fabricada a partir do seu desenho.</small></span></label></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="pedido" id="pedido" aria-labelledby="t-pedido">
-    <div class="container">
-      <h2 id="t-pedido">Confira o pedido e mande</h2>
-      <!-- WHATSAPP: ponha o número em data-whatsapp, só dígitos, com 55 e DDD. Exemplo de formato: 55DDNNNNNNNNN -->
-      <form id="form-pedido" class="pedido__grade" data-whatsapp="" novalidate>
-        <div class="campos">
-          <div class="campo"><label for="material">Material</label>
-            <select id="material" name="material"><option value="">Não sei, me ajudem</option><option>Aço carbono</option><option>Aço inox</option><option>Alumínio</option><option>Ferro fundido</option><option>Bronze ou latão</option><option>Outro</option></select></div>
-          <div class="campo"><label for="quantidade">Quantidade</label>
-            <input id="quantidade" name="quantidade" type="text" autocomplete="off"></div>
-          <fieldset class="opcoes campo--todo"><legend>O que você tem em mãos</legend>
-            <div class="opcoes__linha">
-              <span><input type="radio" name="base" id="b1" value="desenho com medidas"><label for="b1">Desenho com medidas</label></span>
-              <span><input type="radio" name="base" id="b2" value="peça de amostra"><label for="b2">Peça de amostra</label></span>
-              <span><input type="radio" name="base" id="b3" value="foto"><label for="b3">Só uma foto</label></span>
-            </div></fieldset>
-          <div class="campo campo--todo"><label for="detalhes">Medidas, uso e prazo</label>
-            <textarea id="detalhes" name="detalhes" rows="4"></textarea></div>
-          <div class="campo"><label for="nome">Seu nome</label>
-            <input id="nome" name="nome" type="text" autocomplete="name"></div>
-          <div class="campo"><label for="cidade">Cidade</label>
-            <input id="cidade" name="cidade" type="text" autocomplete="address-level2"></div>
-        </div>
-        <div class="mensagem">
-          <h3>Sua mensagem</h3>
-          <output id="mensagem" for="material quantidade detalhes nome cidade">Olá, Brasteel. Quero um orçamento.</output>
-          <div class="mensagem__acoes">
-            <button class="btn" type="submit">Abrir no WhatsApp</button>
-            <button class="btn btn--quieto" type="button" id="copiar">Copiar mensagem</button>
-          </div>
-          <p class="mensagem__aviso" id="aviso" role="status">Desenho e foto você anexa na própria conversa. O site não guarda seus dados.</p>
-        </div>
-      </form>
-    </div>
-  </section>
+    </div></section>
+  </form>
 </main>
 
 <footer class="rodape"><div class="container">
-  <p class="rodape__marca" aria-hidden="true">Brasteel</p>
-  <div class="rodape__fatos">
-    <p>Brasteel Ltda.<br>Usinagem, tornearia, solda e caldeiraria pesada.</p>
-    <p><span class="fill" data-fill="telefone">Telefone a confirmar</span><br><span class="fill" data-fill="endereco">Endereço a confirmar</span></p>
-    <p>As cores desta página são as que o aço toma quando esquenta: palha, depois marrom, depois azul.</p>
-  </div>
+  <p>Brasteel Ltda.</p>
+  <p><span class="fill" data-fill="telefone">Telefone a confirmar</span></p>
+  <p><span class="fill" data-fill="endereco">Endereço a confirmar</span></p>
 </div></footer>
-
-<div class="barra" id="barra" hidden><div class="container"><span id="barra-texto" role="status"></span><a href="#pedido">Ver o pedido</a></div></div>
 <script src="pedido.js"></script>
 </body>
 </html>
